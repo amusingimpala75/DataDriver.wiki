@@ -6,6 +6,6 @@ Add Jitpack to your dependencies, and use `modImplementation "com.github.Amusing
 
 # Usage:
 ### For end users and modders:
-Now you can create datapacks/include data in your mod, with custom data to generate certain things that would otherwise require a mod. See [Codecs]().
+Now you can create datapacks/include data in your mod, with custom data to generate certain things that would otherwise require a mod. See [Codecs]() for a list of codecs and their usage.
 ## For modders:
 Custom codecs can be registered by registering them to the proper registry in the Registries class in the api package. To help, a BlockSettings and ItemSettings codec is provided for custom block/item codec usage.
