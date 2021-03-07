@@ -90,7 +90,89 @@ Info: this creates two fluids, one flowing and one still. They have "flowing" or
   * "tint" (Integer, optional) - color used to tint texture, best used with greyscale textures.
 
 ## Blocks:
-TODO
+### Prerequisites:
+1) The BlockSettings Codec (Due to limitations, some settings are sub-codecs):
+  * "parent" (Identifier, optional) - the parent block from which to copy settings,
+  * "dye_color" (String, optional) - the dye color of the block. See the different wool colors for example, and lowercase/replace " " with "_".
+  * "material_color" (Integer, optional) - see MaterialColors at the bottom for help
+  * "material" (Material Codec, optional) - material of this block. See below for codec:
+    1) "color" (Integer) - material color id. See bottom.
+    2) "is_liquid" (Boolean, optional) - if it is a liquid. Defaults to false.
+    3) "is_solid" (Boolean, optional) - if it is solid. Defaults to true.
+    4) "blocks_movement" (Boolean, optional) - whether it can be collided with. Defaults to true.
+    5) "blocks_light" (Boolean, optional) - whether it blocks light. Defaults to true/.
+    6) "break_by_hand" (Boolean, optional) - whether this can be broken by hand or replaced by another block without being broken. Defaults to true.
+    7) "burnable" (Boolean, optional) - whether this can burn. Defaults to false.
+    8) "piston_behavior" (Enumeration of "none", "destroy", "block", "ignore", and "push_only) - how pistons interact with this block. 
+  * "settings_part_1" (Sub-codec, optional) - sub settings part 1:
+    1) "no_collision" (Boolean, optional) - whether entities can collide with this. Defaults to true.
+    2) "non_opaque" (Boolean, optional) - whether adjacent blocks should have culling removed. Defaults to false.
+    3) "slipperiness" (Float, optional) - how slippery a block is, like ice.
+    4) "velocity_multiplier" (Float, optional) - direct multiplier to speed.
+    5) "jump_velocity_multipler" (Float, optional) - jump vevlocity multiplier, should affect height?
+    6) "hardness" (Float, optional) - how hard a substance is in regards to breaking.
+    7) "resistance" (Float, optional) - blast resistance ?
+    8) "breaks_instantly" (Boolean, optional) - whether it breaks without an time spent. Defautls to false.
+    9) "ticks_randomly" (Boolean, optional) - if this has random ticks. Defaults to false.
+    10) "dynamic_bounds" (Boolean, optional) - ?
+    11) "drops_nothing" (Boolean, optional) - if this ignores loot table and drops nothing. Defaults to false.
+    12) "is_air" (Boolean, optional) - if this is air. Defaults to false.
+    13) "spawning" (String, optional) - whether certain mobs can spawn. Can be "all", "hostile", "passive", or "none".
+    14) "luminance" (Integer, optional) - the light level this emits.
+    15) "loot_table" (Identifier, optional) - the loot table this drops like.
+  * "settings_part_2" (Sub-codec, optional) - sub settings part 2:
+    1) "sounds" (sub-sub-codec, optional) - the sounds this makes:
+      * "volume" (Float) - volume of sounds
+      * "pitch" (Float) - pitch of sounds
+      * "sounds" (Identifier Array) - list of sounds, specifically ir order of: break, step on, place, hit, fall on.
+    2) "drops_like" (Identifier, optional) - id of block it drops like.
+    3) "is_solid" (Boolean, optional) - ? Defaults to true.
+    4) "suffocates" (Boolean, optional) - if entities can be suffocated by this. Defaults to true
+    5) "blocks_vision" (Boolean, optional) - if not see through for entities, particles. Defaults to true.
+    6) "post_process" (Boolean, optional) - ? Defaults to false.
+    7) "emissive_lighting" (Boolean, optional) - ? Defaults to false.
+    8) "material_color" (Integer, see bottom for ids, optional) - sets material color.
+    9) "dye_color" (String, optional) - the dye color of the block. See the different wool colors for example, and lowercase/replace " " with "_".
+    10) "collidable" (Boolean, optional) - if can be collided with. Defaults to true.
+    11) "break_by_hand" (Boolean, optional) - if can be harvested when hand breaks it. Defaults to true. Overriden by loot table.
+    12) "break_tag" (Identifier, optional) - identifier of the item tag for the items that can harvest it.
+    13) "required_mining_level" (Integer, optional) - the mining level required for harvesting.
+### Codecs:
+1) FallingBlock("minecraft:falling_block"), PillarBlock("minecraft:pillar"), LeavesBlock("minecraft:leaves"), RailBlock("minecraft:rail"), LadderBlock("minecraft:ladder"), SlabBlock("minecraft:slab"), DoorBlock("minecraft:door"), TrapdoorBlock("minecraft:trapdoor"), HorizontalFacingBlock("minecraft:horizontal_facing"), CakeBlock("minecraft:cake"), GlassBlock("minecraft:glass"), PaneBlock("minecraft:pane"), FenceBlock("minecraft:fence"), GateBlock("minecraft:fence_gate"), CarpetBlock("minecraft:carpet"), and WallBlock("minecraft:wall") all only take one BlockSettings codec under the title "settings".
+2) Block("minecraft:block"):
+  * "settings" (BlockSettings codec) - settings
+  * "dimensions" (Integer Array) - specifies the start x,y,z and end x,y,z of the block.
+3) Ore("minecraft:ore"):
+  * "settings" (BlockSettings codec) - settings
+  * "min_xp" (Integer, optional) - minimum xp gained from mining
+  * "max_xp" (Integer, optional) - maximum xp gained from mining
+4) Bed("minecraft:bed"):
+  * "settings" (BlockSettings codec) - settings
+  * "color" (String, optional) - the dye color of the block. See the different wool colors for example, and lowercase/replace " " with "_".
+5) Flower("minecraft:flower"):
+  * "effect" (Identifier) - status effect gained from suspicious stew made from this.
+  * "duration" (Integer) - duration of ^
+  * "settings" (BlockSettings codec) - settings
+6) FlowerPot("minecraft:flower_pot") - must be registered for each flower type that can be potted:
+  * "contents" (Identifier) - id of flower contents
+  * "settings" (BlockSettings codec) - settings
+7) Crop("minecraft:crop"):
+  * "settings" (BlockSettings codec) - settings
+  * "max_age" (Integer, optional) - maximum age of the crop. Defaults to 7.
+8) Stairs("minecraft:stairs"):
+  * "settings" (BlockSettings codec) - settings
+  * "base_block" (Identifier) - the id of the base block (Oak Stairs -> Oak Planks, etc.)
+9) PressurePlate("minecraft:pressure_plate"):
+  * "settings" (BlockSettings codec) - settings
+  * "activation_rule" (Enumeration of "everything", or "mobs) - what can activate it.
+  * "power_output" (Integer, optional) - power outputted by activation.
+10) Button("minecraft:button"):
+  * "settings" (BlockSettings codec) - settings
+  * "sound" (Identifier) - sound played when clicked.
+  * "is_wooden" (Boolean, optional) - whether or not this is wooden. Defaults to true
+11) FluidBlock("minecraft:fluid_block"):
+  * "settings" (BlockSettings codec) - settings
+  * "fluid" (Identifier) - id of the fluid this holds.
 
 ## Items:
 TODO
@@ -106,3 +188,64 @@ Can be used to add custom painting types to the game.
 1) Default Codec ("datadriver:default")
   * "height" (Integer) - the height of the painting
   * "width" (Integer) - the width of the painting
+
+# MaterialColor ids:
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: CLEAR, id: 0, integer color: 0
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: GRASS, id: 1, integer color: 8368696
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: SAND, id: 2, integer color: 16247203
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: WEB, id: 3, integer color: 13092807
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: LAVA, id: 4, integer color: 16711680
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: ICE, id: 5, integer color: 10526975
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: IRON, id: 6, integer color: 10987431
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: FOLIAGE, id: 7, integer color: 31744
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: WHITE, id: 8, integer color: 16777215
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: CLAY, id: 9, integer color: 10791096
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: DIRT, id: 10, integer color: 9923917
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: STONE, id: 11, integer color: 7368816
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: WATER, id: 12, integer color: 4210943
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: WOOD, id: 13, integer color: 9402184
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: QUARTZ, id: 14, integer color: 16776437
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: ORANGE, id: 15, integer color: 14188339
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: MAGENTA, id: 16, integer color: 11685080
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: LIGHT_BLUE, id: 17, integer color: 6724056
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: YELLOW, id: 18, integer color: 15066419
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: LIME, id: 19, integer color: 8375321
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: PINK, id: 20, integer color: 15892389
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: GRAY, id: 21, integer color: 5000268
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: LIGHT_GRAY, id: 22, integer color: 10066329
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: CYAN, id: 23, integer color: 5013401
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: PURPLE, id: 24, integer color: 8339378
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: BLUE, id: 25, integer color: 3361970
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: BROWN, id: 26, integer color: 6704179
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: GREEN, id: 27, integer color: 6717235
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: RED, id: 28, integer color: 10040115
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: BLACK, id: 29, integer color: 1644825
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: GOLD, id: 30, integer color: 16445005
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: DIAMOND, id: 31, integer color: 6085589
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: LAPIS, id: 32, integer color: 4882687
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: EMERALD, id: 33, integer color: 55610
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: SPRUCE, id: 34, integer color: 8476209
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: NETHER, id: 35, integer color: 7340544
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: WHITE_TERRACOTTA, id: 36, integer color: 13742497
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: ORANGE_TERRACOTTA, id: 37, integer color: 10441252
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: MAGENTA_TERRACOTTA, id: 38, integer color: 9787244
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: LIGHT_BLUE_TERRACOTTA, id: 39, integer color: 7367818
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: YELLOW_TERRACOTTA, id: 40, integer color: 12223780
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: LIME_TERRACOTTA, id: 41, integer color: 6780213
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: PINK_TERRACOTTA, id: 42, integer color: 10505550
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: GRAY_TERRACOTTA, id: 43, integer color: 3746083
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: LIGHT_GRAY_TERRACOTTA, id: 44, integer color: 8874850
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: CYAN_TERRACOTTA, id: 45, integer color: 5725276
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: PURPLE_TERRACOTTA, id: 46, integer color: 8014168
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: BLUE_TERRACOTTA, id: 47, integer color: 4996700
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: BROWN_TERRACOTTA, id: 48, integer color: 4993571
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: GREEN_TERRACOTTA, id: 49, integer color: 5001770
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: RED_TERRACOTTA, id: 50, integer color: 9321518
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: BLACK_TERRACOTTA, id: 51, integer color: 2430480
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: field_25702, id: 52, integer color: 12398641
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: field_25703, id: 53, integer color: 9715553
+[14:46:53] [main/INFO] (Minecraft) [STDOUT]: Color: field_25704, id: 54, integer color: 6035741
+[14:46:54] [main/INFO] (Minecraft) [STDOUT]: Color: field_25705, id: 55, integer color: 1474182
+[14:46:54] [main/INFO] (Minecraft) [STDOUT]: Color: field_25706, id: 56, integer color: 3837580
+[14:46:54] [main/INFO] (Minecraft) [STDOUT]: Color: field_25707, id: 57, integer color: 5647422
+[14:46:54] [main/INFO] (Minecraft) [STDOUT]: Color: field_25708, id: 58, integer color: 1356933
