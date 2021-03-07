@@ -202,7 +202,67 @@ Info: this creates two fluids, one flowing and one still. They have "flowing" or
   * "enchantability (Integer, optional) - enchantability of the item,
 3) FishingRod("minecraft:fishing_rod"):
   * "settings" (ItemSettings codec) - settings
-TODO_FINISH
+  * "enchantability" (Integer, optional) - enchantability
+4) Dye("minecraft:dye"):
+  * "settings" (ItemSettings codec) - settings
+  * "dye" (String, optional) - the dye color of the block. See the different wool colors for example, and lowercase/replace " " with "_".
+5) ExperienceBottle("minecraft:xp_bottle"):
+  * "settings" (ItemSettings codec) - settings
+  * "has_glint" (Boolean, optional) - if has glint. Defaults to true.
+6) MusicDisc("minecraft:music_disc"):
+  * "settings" (ItemSettings codec) - settings
+  * "comparator_output" (Integer) - redstone output of jukebox playing this disc.
+  * "sound" (Identifier) - id of sound to be played.
+7) HorseArmor("minecraft:horse_armor"):
+  * "settings" (ItemSettings codec) - settings
+  * "protection" (Integer) -  protection provided to horse.
+  * "armor_name" (String) - name of armor, used for texture
+8) Shield("minecraft:sheild"):
+  * "settings" (ItemSettings codec) - settings
+  * "max_use_time" (Integer, optional) - ?
+9) Elytra("minecraft:elytra"):
+  * "settings" (ItemSettings codec) - settings
+  * "repair" (Identifier, optional) - repair item/tag. If tag, prepend with # 
+10) ArmorPiece("minecraft:armor_piece"):
+  * "settings" (ItemSettings codec) - settings
+  * "material" (Identifier) - id of the armor material
+  * "slot" (String) - slot in which the armor piece can be equiped. Can be "head", "chest", "legs", "feet".
+11) Crossbow("minecraft:crossbow"):
+  * "settings" (ItemSettings codec) - settings
+  * "range" (Integer, optional) - range of the crossbow.
+12) Bow("minecraft:bow"):
+  * "settings" (ItemSettings codec) - settings
+  * "max_use_time" (Integer, optional) - ?
+  * "range" (Integer, optional) - range of bow.
+13) Axe("minecraft:axe"), Shovel("minecraft:shovel"):
+  * "settings" (ItemSettings codec) - settings
+  * "attack_damage" (Float) - attack damage of tool
+  * "attack_speed" (Float) - attack speed of tool
+  * "material" (Identifier) - id of the tool material
+14) Hoe("minecraft:hoe"), Pickaxe("minecraft:pickaxe"), Sword("minecraft:sword"):
+  * "settings" (ItemSettings codec) - settings
+  * "attack_damage" (Integer) - attack damage of tool
+  * "attack_speed" (Float) - attack speed of tool
+  * "material" (Identifier) - id of the tool material
+15) MiningTool("minecraft:mining_tool"):
+  * "settings" (ItemSettings codec) - settings
+  * "attack_damage" (Float) - attack damage of tool
+  * "attack_speed" (Float) - attack speed of tool
+  * "material" (Identifier) - id of the tool material
+  * "effective_blocks" (Identfier Array) - ids of the blocks on which it is effective.
+16) Trident("minecraft:trident"):
+  * "settings" (ItemSettings codec) - settings
+  * "max_use_time" (Integer, optional) - ?
+17) BlockItem("minecraft:block_item"):
+  * "settings" (ItemSettings codec) - settings
+  * "block" (Identifier) - id of placement block
+18) Bucket("minecraft:bucket):
+  * "settings" (ItemSettings codec) - settings
+  * "fluid" (Identifier) - id of placement fluid
+19) BlockItem("minecraft:aliased_block_item"):
+  * "settings" (ItemSettings codec) - settings
+  * "block" (Identifier) - id of placement block
+
 ## Render Layers:
 These work differently than the rest, used to apply special effects over items, blocks, or fluids, such as the glint overlay, the translucent modifier, or the cutout for blocks with transparent pixels.
 * "type" (Enumeration of "block", "item", or "fluid")
