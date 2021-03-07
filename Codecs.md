@@ -175,8 +175,34 @@ Info: this creates two fluids, one flowing and one still. They have "flowing" or
   * "fluid" (Identifier) - id of the fluid this holds.
 
 ## Items:
-TODO
+### Prerequisites:
+1) The ItemSettings codec:
+  * "fireproof" (Boolean, optional) - if fireproof. Defaults to false
+  * "rarity" (String, optional) - affects name color. Can be "common", "uncommon", "rare", or "epic".
+  * "group" (Identifier, optional) - id of the item group.
+  * "remainder" (Identifier, optional) - id of the item left behind upon using this as an ingredient in a crafting recipe.
+  * "max_uses" (Integer, optional) - durability.
+  * "max_uses_if_absent" (Integer, optional) - ?
+  * "max_count" (Integer, optional) - max stack size.,
+  * "food" (FoodComponent Codec, optional) - food benefits:
+    1) "hunger" (Integer, optional) - hunger points restored.
+    2) "saturation_modifier" (Float, optional) - ?
+    3) "is_meat" (Boolean, optional) - if meat. Defaults to false.
+    4) "is_always_edible" (Boolean, optional) - can be eaten even if hunger bar full. Defaults to false.
+    5) "is_snack" (Boolean, optional) - ? Defaults to false.
+    6) "effects" (Sub-codec, optional) - effects applied on eaten:
+      * "effect" (Identifier) - id of status effect,
+      * "duration" (Integer) - duration of effect
+  * "slot" (Eumeration of "head", "chest", "legs", "feet", "offhand", "mainhand", optional) - where the item can be equiped. Only use the armor slots.
 
+### Codecs:
+1) Item("minecraft:item"), FlintAndSteel("minecraft:flint_and_steel"), MushroomStew("minecraft:mushroom_stew"), Compass("minecraft:compass"), BoneMeal("minecraft:bone_meal"), EyeOfEnder("minecraft:eye_of_ender"), EnderPearl("minecraft:ender_pearl"), FireCharge("minecraft:fire_charge"), FireworkCharge("minecraft:firework_charge"), Firework("minecraft:firework"), and ChorusFruit("minecraft:chorus_fruit") take a single ItemSettings codec under the title "settings".
+2) Book("minecraft:book"):
+  * "settings" (ItemSettings codec) - settings
+  * "enchantability (Integer, optional) - enchantability of the item,
+3) FishingRod("minecraft:fishing_rod"):
+  * "settings" (ItemSettings codec) - settings
+TODO_FINISH
 ## Render Layers:
 These work differently than the rest, used to apply special effects over items, blocks, or fluids, such as the glint overlay, the translucent modifier, or the cutout for blocks with transparent pixels.
 * "type" (Enumeration of "block", "item", or "fluid")
