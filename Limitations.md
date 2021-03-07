@@ -1,0 +1,4 @@
+As of currently there are the following limitations when using this mod:
+1) Upon exiting a world, any new worlds cannot be loaded due to the nature of this mod (it registers directly), and if loading a new world with different datapack, corruption may occur. The long-term solution of using the DynamicRegistryManager still needs to be done, and in the mean time, a short-term solution of adding a config option to ignore this warning will be added.
+
+2) Recipes, tags, and other data things do not work with DataDriver-ed things as the vanilla data is loaded first. A fix, consisting of loading the datadriver things first is in the works
